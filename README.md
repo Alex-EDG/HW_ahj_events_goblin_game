@@ -1,6 +1,6 @@
 # Домашнее задание к занятию "3.Обработка событий"
 
-[![Build status](https://ci.appveyor.com/api/projects/status/yrhdgc98lrk82ksd?svg=true)](https://ci.appveyor.com/project/Alex-EDG/)
+[![Build status](https://ci.appveyor.com/api/projects/status/cciyxpx3hf1dn5ud?svg=true)](https://ci.appveyor.com/project/Alex-EDG/hw-ahj-events-goblin-game)
 
 [Github Pages](https://alex-edg.github.io/HW_ahj_events_goblin_game/)
 
