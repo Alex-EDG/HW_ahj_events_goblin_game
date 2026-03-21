@@ -6,7 +6,7 @@ import Modal from './Modal';
  * @param {number} boardSize - Количеством элементов игрового поля по стороне
  */
 export default class GamePlay {
-  constructor(boardSize = 4) {
+  constructor(boardSize) {
     this.boardSize = boardSize;
     this.container = null;
     this.cells = [];
@@ -54,8 +54,7 @@ export default class GamePlay {
     }
 
     this.cells = [...board.children];
-    this.container.appendChild(board);
-    this.listener = event => this.onCellClick(event);
+    this.container.append(board);
   }
 
   /**

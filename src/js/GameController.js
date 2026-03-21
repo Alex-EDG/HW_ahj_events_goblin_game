@@ -4,10 +4,11 @@
  * @param {instance} gameplay - Контейнер DOM содержащий разметку игрового поля
  */
 export default class GameController {
-  constructor(gameplay) {
+  constructor(gameplay, interval) {
     this.gameplay = gameplay;
     this.timerId = null;
     this.newGame = null;
+    this.interval = interval;
   }
 
   /**
@@ -17,13 +18,14 @@ export default class GameController {
   init() {
     this.gameplay.drawBoard();
     this.addOnCellClickListener();
-    this.goblinInterval(1000);
+    this.goblinInterval(this.interval);
   }
 
   /**
    * Метод с интервалом в 1с меняет позицию отрисовки (удаляет/добавляет) goblin
    */
   goblinInterval(interval) {
+    clearInterval(this.timerId);
     this.timerId = setInterval(() => {
       if (this.gameplay.goblinPosition !== null) {
         this.gameplay.deleteGoblinPosition();
@@ -44,6 +46,7 @@ export default class GameController {
    * Метод-слушатель кликов по кнопке "Новая игра"
    */
   addOnNewGameClickListener() {
+    this.gameplay.checkBinding();
     this.newGame = document.querySelector('.popup__button_content');
     this.onNewGameListener = () => this.onNewGameClick();
     this.newGame.addEventListener('click', this.onNewGameListener);
@@ -63,6 +66,7 @@ export default class GameController {
    * Метод-слушатель кликов по ячейкам игрового поля
    */
   onCellClick(event) {
+    const timeout = this.interval / 3;
     this.gameplay.cells.forEach(e => {
       e.classList.remove('custom_goblin');
     });
@@ -70,7 +74,7 @@ export default class GameController {
       event.target.classList.add('custom_goblin');
       setTimeout(() => {
         event.target.classList.remove('custom_goblin');
-      }, 300);
+      }, timeout);
       this.gameplay.countWins.textContent = +this.gameplay.countWins.textContent + 1;
       event.target.classList.remove('goblin');
     } else {
@@ -78,7 +82,7 @@ export default class GameController {
       event.target.classList.add('custom');
       setTimeout(() => {
         event.target.classList.remove('custom');
-      }, 300);
+      }, timeout);
     }
     this.checkWin();
   }
@@ -94,7 +98,6 @@ export default class GameController {
       this.gameplay.modal.insertResultToModal();
       this.gameplay.modal.showGameOver();
       this.addOnNewGameClickListener();
-      clearInterval(this.timerId);
       this.gameplay.container.removeEventListener('click', this.onCellListener);
     }
   }
